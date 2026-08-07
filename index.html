@@ -15,46 +15,7 @@
 <body>
     <h1>TierList Maker</h1>    
 
-    <div class="tiers container">
-
-        <div class="tier">
-            <div class="label" contenteditable="plaintext-only" style="--color: lightgreen">
-                <span>S tier</span>
-            </div>
-            <div class="items">
-            </div>
-            <div class="controls">
-                <button class="settings"><i class="bi bi-gear"></i></button>
-                <button class="moveup"><i class="bi bi-chevron-up"></i></button>
-                <button class="movedown"><i class="bi bi-chevron-down"></i></button>
-            </div>
-        </div>
-
-        <div class="tier">
-            <div class="label">
-                <span>S tier</span>
-            </div>
-            <div class="items"></div>
-            <div class="controls">
-                <button class="settings"><i class="bi bi-gear"></i></button>
-                <button class="moveup"><i class="bi bi-chevron-up"></i></button>
-                <button class="movedown"><i class="bi bi-chevron-down"></i></button>
-            </div>
-        </div>
-
-        <div class="tier">
-            <div class="label">
-                <span>S tier</span>
-            </div>
-            <div class="items"></div>
-            <div class="controls">
-                <button class="settings"><i class="bi bi-gear"></i></button>
-                <button class="moveup"><i class="bi bi-chevron-up"></i></button>
-                <button class="movedown"><i class="bi bi-chevron-down"></i></button>
-            </div>
-        </div>
-
-    </div>
+    <div class="tiers container"></div>
 
     <div class="cards container">
         <img src="/img/bob_esponja_9564.png" alt="">
@@ -62,6 +23,19 @@
         <img src="/img/tweety.jpg" alt="">
         <img src="/img/arnold.jpg" alt="">
     </div>
+
+    <dialog class="settings-modal">
+        <section>
+            <div class="colors"></div>
+
+            <textarea class="tier-label" placeholder="Tier Label"></textarea>
+
+            <button id="delete">Delete row</button>
+            <button id="clear">Clear row</button>
+            <button id="prepend">Add a row above</button>
+            <button id="append">Add a row below</button>
+        </section>
+    </dialog>
 
 </body>
 </html>

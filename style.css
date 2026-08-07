@@ -48,6 +48,18 @@ button {
     padding: 0;
 }
 
+.tiers:empty::before {
+    content: 'Click on the title to add a new tier';
+    height: var(--card-size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.875rem;
+    background: var(--tier-bg-color);
+}
+
+
 .tier {
     background: var(--tier-bg-color);
     display: flex;
@@ -127,4 +139,86 @@ label span {
     margin-top: 2rem;
     min-height: calc(var(--card-size)*2);
     background: var(--tier-bg-color);
+}
+
+.settings-modal[open] {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    border: none;
+    border-radius: .25rem;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.25);
+}
+
+.settings-modal::backdrop {
+    background: rgba(0,0,0,0.5);
+    cursor: pointer;
+}
+
+.settings-modal section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 2rem;
+    width: max-content;
+}
+
+.colors, .tier-label {
+    grid-column: span 2;
+}
+
+.colors {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.colors input { 
+    appearance: none;
+}
+
+.colors label {
+    width: 1rem;
+    height: 1rem;
+    background: var(--color);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+.colors label:has(input:checked)::before {
+    content: "\F26A";
+    font-family: "bootstrap-icons";
+    line-height: 1;
+    background: white;
+    color: var(--color);
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.colors label:has(input:checked) {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--color), 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
+.tier-label {
+    border: 1px solid lightgray;
+    border-radius: 0.25rem;
+    outline-color: var(--bg-color);
+    padding: 0.5rem;
+    resize: none;
+}
+
+.settings-modal button {
+    text-wrap: nowrap;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    color: #0a0a0a;
+    font-size: 0.875rem;
+}
+
+.settings-modal button:is(:active, :hover) {
+    background: lightgray;
 }
