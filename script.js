@@ -21,6 +21,30 @@ const colorsContainer = settingsModal.querySelector('.colors');
 const tiersContainer = document.querySelector('.tiers');
 
 
+const handleDragover = (event) => {
+    event.preventDefault();
+    const draggedImage = document.querySelector(".dragging");
+    const target = event.target;
+
+    if(target.classList.contains("items")) {
+        target.appendChild(draggedImage);
+    } else if (target.tagName === "IMG" && target !== draggedImage) {
+        const {left, width} = target.getBoundingClientRect();
+        const midPoint = left + width / 2;
+
+        if(event.clientX < midPoint) {
+            target.before(draggedImage);
+        } else {
+            target.after(draggedImage);
+        }
+    }
+};
+
+const handleDrop = (event) => {
+    event.preventDefault();
+};
+
+
 const createTier = (label='Change me') => {
 
     const tierColor = colors[tiersContainer.children.length % colors.length];
@@ -38,6 +62,9 @@ const createTier = (label='Change me') => {
         <button class="movedown"><i class="bi bi-chevron-down"></i></button>
     </div>
     `
+
+    tier.querySelector('.items').addEventListener('dragover', handleDragover);
+    tier.querySelector('.items').addEventListener('drop', handleDrop);
 
     return tier;
 };
@@ -58,7 +85,17 @@ const initDefaultTierList = () => {
     });
 }
 
+const initDraggables = () => {
+    const images = document.querySelectorAll(".cards img");
+    images.forEach((img) => {
+        img.draggable = true;
 
+        img.addEventListener("dragstart", () => img.classList.add("dragging"));
+        img.addEventListener("dragend", () => img.classList.remove("dragging"))
+    });
+};
+
+initDraggables();
 initDefaultTierList();
 initColorOptions();
 
