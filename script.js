@@ -21,6 +21,21 @@ const colorsContainer = settingsModal.querySelector('.colors');
 const tiersContainer = document.querySelector('.tiers');
 
 
+const handleSettingsClick = (tier) => {
+    const label = tier.querySelector(".label");
+    settingsModal.querySelector(".tier-label").value = label.innerText;
+
+    const color = getComputedStyle(label).getPropertyValue("--color");
+    settingsModal.querySelector(`input[value="${color}"]`).checked = true;
+    
+    
+    
+    
+    settingsModal.showModal();
+
+}
+
+
 const handleMovetier = (tier, direction) => {
     const sibling = direction === 'up' ? tier.previousElementSibling : tier.nextElementSibling;
 
@@ -73,6 +88,7 @@ const createTier = (label='Change me') => {
     </div>
     `
 
+    tier.querySelector(".settings").addEventListener('click', () => handleSettingsClick(tier));
     tier.querySelector(".moveup").addEventListener('click', () => handleMovetier(tier, "up"));
     tier.querySelector(".movedown").addEventListener('click', () => handleMovetier(tier, "down"));
     tier.querySelector('.items').addEventListener('dragover', handleDragover);
@@ -115,5 +131,10 @@ document.querySelector('h1').addEventListener('click', () => {
     tiersContainer.appendChild(createTier());
 });
 
+settingsModal.addEventListener("click", (event) => {
+    if(event.target === settingsModal) {
+        settingsModal.close();
+    }
+})
 
 
