@@ -21,6 +21,16 @@ const colorsContainer = settingsModal.querySelector('.colors');
 const tiersContainer = document.querySelector('.tiers');
 
 
+const handleMovetier = (tier, direction) => {
+    const sibling = direction === 'up' ? tier.previousElementSibling : tier.nextElementSibling;
+
+    if(sibling) {
+        const position = direction === 'up' ? 'beforebegin' : 'afterend';
+        sibling.insertAdjacentElement(position, tier);
+    }
+}
+
+
 const handleDragover = (event) => {
     event.preventDefault();
     const draggedImage = document.querySelector(".dragging");
@@ -63,6 +73,8 @@ const createTier = (label='Change me') => {
     </div>
     `
 
+    tier.querySelector(".moveup").addEventListener('click', () => handleMovetier(tier, "up"));
+    tier.querySelector(".movedown").addEventListener('click', () => handleMovetier(tier, "down"));
     tier.querySelector('.items').addEventListener('dragover', handleDragover);
     tier.querySelector('.items').addEventListener('drop', handleDrop);
 
