@@ -20,8 +20,10 @@ const colorsContainer = settingsModal.querySelector('.colors');
 
 const tiersContainer = document.querySelector('.tiers');
 
+let activeTier;
 
 const handleSettingsClick = (tier) => {
+    activeTier = tier;
     const label = tier.querySelector(".label");
     settingsModal.querySelector(".tier-label").value = label.innerText;
 
@@ -137,4 +139,14 @@ settingsModal.addEventListener("click", (event) => {
     }
 })
 
+settingsModal.querySelector('.tier-label').addEventListener('input', (event) => {
+    if(activeTier) {
+        activeTier.querySelector(".label span").textContent = event.target.value;
+    }
+})
 
+colorsContainer.addEventListener('change', (event) => {
+    if(activeTier) {
+        activeTier.querySelector('.label').style.setProperty("--color", event.target.value);
+    }
+})
