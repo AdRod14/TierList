@@ -22,6 +22,49 @@ const tiersContainer = document.querySelector('.tiers');
 
 let activeTier;
 
+
+const resetTierImages = (tier) => {
+    const images = tier.querySelectorAll('.items img');
+    images.forEach((img) => {
+        document.querySelector('.cards').appendChild(img);
+    });
+};
+
+
+const handleDeleteTier = () => {
+    if(activeTier) {
+        resetTierImages(activeTier);
+        activeTier.remove();
+        settingsModal.close();
+    }
+};
+
+
+const handleClearTier = () => {
+    if(activeTier) {
+        resetTierImages(activeTier);
+        settingsModal.close();
+    }
+};
+
+
+const handlePrependTier = () => {
+    if(activeTier){
+        tiersContainer.insertBefore(createTier(), activeTier);
+        settingsModal.close();
+    }
+};
+
+
+const handleAppendTier = () => {
+    if(activeTier){
+        // tiersContainer.insertBefore(createTier(), activeTier.nextSibling);
+        activeTier.after(createTier());
+        settingsModal.close();
+    }
+};
+
+
 const handleSettingsClick = (tier) => {
     activeTier = tier;
     const label = tier.querySelector(".label");
@@ -30,11 +73,7 @@ const handleSettingsClick = (tier) => {
     const color = getComputedStyle(label).getPropertyValue("--color");
     settingsModal.querySelector(`input[value="${color}"]`).checked = true;
     
-    
-    
-    
     settingsModal.showModal();
-
 }
 
 
@@ -136,6 +175,18 @@ document.querySelector('h1').addEventListener('click', () => {
 settingsModal.addEventListener("click", (event) => {
     if(event.target === settingsModal) {
         settingsModal.close();
+    } else {
+        const action = event.target.id;
+        const actionMap = {
+            delete: handleDeleteTier,
+            clear: handleClearTier,
+            prepend: handlePrependTier,
+            append: handleAppendTier,
+        };
+
+        if(action && actionMap[action]) {
+            actionMap[action]();
+        }
     }
 })
 
@@ -150,3 +201,5 @@ colorsContainer.addEventListener('change', (event) => {
         activeTier.querySelector('.label').style.setProperty("--color", event.target.value);
     }
 })
+
+settingsModal.addEventListener('close', () => (activeTier = null))
