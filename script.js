@@ -20,6 +20,8 @@ const colorsContainer = settingsModal.querySelector('.colors');
 
 const tiersContainer = document.querySelector('.tiers');
 
+const fileInput = document.querySelector('#FileInput');
+
 let activeTier;
 
 
@@ -111,7 +113,7 @@ const handleDrop = (event) => {
 };
 
 
-const createTier = (label='Change me') => {
+const createTier = (label='Edit') => {
 
     const tierColor = colors[tiersContainer.children.length % colors.length];
 
@@ -168,8 +170,27 @@ initDraggables();
 initDefaultTierList();
 initColorOptions();
 
-document.querySelector('h1').addEventListener('click', () => {
+document.querySelector('#newTier').addEventListener('click', () => {
     tiersContainer.appendChild(createTier());
+});
+
+document.querySelector('#LoadImg').addEventListener('click', () => {
+  fileInput.click();
+});
+
+
+fileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+
+    if (!file) {
+        return;
+    }
+
+    const new_img = document.createElement('img');
+    new_img.src = URL.createObjectURL(file);
+
+    document.querySelector('.cards').appendChild(new_img);
+    initDraggables();
 });
 
 settingsModal.addEventListener("click", (event) => {

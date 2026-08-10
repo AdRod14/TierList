@@ -41,6 +41,22 @@ button {
     transition: 0.5s;
 }
 
+.button-container {
+    display: flex;
+    margin-top: 2rem;
+    justify-content: center;
+    align-items: center;
+    column-gap: 5rem;
+}
+
+.button-container button {
+    text-wrap: nowrap;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    color: #0a0a0a;
+    font-size: 0.875rem;
+}
+
 .container {
     width: min(1200px, 80);
     margin: auto;
